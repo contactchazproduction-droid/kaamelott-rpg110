@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=IM+Fell+English:ital@0;1&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0d0a06; }
+
+/* ===== SYSTÈME TYPOGRAPHIQUE PREMIUM (v93) ===== */
+:root {
+  --font-title: 'Cinzel', Georgia, serif;      /* titres, boutons, UI — gravé/noble */
+  --font-prose: 'IM Fell English', Georgia, serif; /* narration & dialogues — manuscrit ancien */
+  --font-mono: 'SF Mono', 'Courier New', monospace; /* chiffres, stats */
+  /* Palette resserrée */
+  --or: #D4A843; --or-clair: #F0D080; --or-pale: #E8CC90;
+  --parchemin: #e0c89a; --parchemin-doux: #c8a87a;
+  --dialogue: #F0D080; --narration: #d8c4a0;
+  --sombre: #0d0a06; --rouge: #C0392B; --vert: #52C878;
+}
+/* Narration : la voix du conteur — police manuscrite, généreuse, lisible */
+.txt-prose { font-family: var(--font-prose); font-size: 17px; line-height: 1.95; color: var(--narration); letter-spacing: 0.2px; }
+/* Dialogue : répliques des personnages — même police, teinte dorée, italique léger */
+.txt-dialogue { font-family: var(--font-prose); font-size: 17px; line-height: 1.9; color: var(--dialogue); font-style: italic; letter-spacing: 0.2px; }
+/* Titres de section */
+.txt-title { font-family: var(--font-title); font-weight: 900; letter-spacing: 0.5px; color: var(--or-clair); }
+.txt-label { font-family: var(--font-title); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 11px; color: var(--or); }
+/* Lettrine : première lettre d'une scène, ornée */
+.txt-prose.lettrine::first-letter, .first-letter-ornate::first-letter {
+  font-family: var(--font-title); font-size: 3.1em; font-weight: 900; float: left;
+  line-height: 0.82; margin: 4px 10px 0 0; color: var(--or);
+  text-shadow: 0 2px 12px rgba(212,168,67,0.4);
+}
+@media (max-width: 600px) {
+  .txt-prose, .txt-dialogue { font-size: 16px; line-height: 1.85; }
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #1a1208; }
+::-webkit-scrollbar-thumb { background: #5a3a1a; border-radius: 2px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes glow { 0%,100% { text-shadow: 0 0 20px rgba(212,168,67,0.3); } 50% { text-shadow: 0 0 40px rgba(212,168,67,0.7); } }
+@keyframes statFlash { 0% { opacity:0; transform:translateY(4px); } 20% { opacity:1; } 80% { opacity:1; } 100% { opacity:0; transform:translateY(-16px); } }
+@keyframes flicker { 0%,100%{opacity:1} 45%{opacity:0.9} 50%{opacity:0.85} 55%{opacity:0.9} }
+@keyframes slideIn { from { opacity:0; transform:translateX(-10px); } to { opacity:1; transform:translateX(0); } }
+@keyframes dustFloat { 0% { transform: translateY(0) translateX(0); opacity:0; } 10% { opacity:0.5; } 90% { opacity:0.3; } 100% { transform: translateY(-100px) translateX(20px); opacity:0; } }
+/* ===== Animations game feel (v75) ===== */
+@keyframes sceneIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes choiceIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes breathe { 0%,100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.015) translateY(-1.5px); } }
+@keyframes popIn { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes barFill { from { width: 0; } }
+/* La scène (texte) glisse en douceur à chaque changement */
+.scene-anim { animation: sceneIn 0.45s cubic-bezier(.2,.7,.2,1); }
+/* Les choix apparaissent en cascade (le delay est posé en inline par le JS) */
+.choice-anim { animation: choiceIn 0.4s ease both; opacity: 1; }
+@keyframes choiceIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+/* Feedback tactile au clic sur un choix */
+.choice-btn { transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+.choice-btn:active { transform: scale(0.97); }
+/* Portrait qui "respire" */
+.breathe-anim { animation: breathe 4.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-anim, .choice-anim, .breathe-anim { animation: none !important; }
+  * { scroll-behavior: auto !important; }
+}
+.parchment-bg {
+  background-color: #120d08;
+  background-image:
+    radial-gradient(ellipse at 15% 10%, rgba(70,52,28,0.35) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 90%, rgba(60,44,24,0.3) 0%, transparent 45%),
+    radial-gradient(ellipse at 70% 25%, rgba(40,30,18,0.3) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, transparent 25%, rgba(5,4,2,0.7) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+.parchment-panel {
+  background-color: #16100a;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(65,48,26,0.3) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 80%, rgba(35,24,14,0.4) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n2)' opacity='0.06'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.7), inset 0 0 4px rgba(212,168,67,0.1);
+}
+.parchment-card {
+  background-color: #1d1409;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(70,52,28,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 95%, rgba(38,26,15,0.4) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n3'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n3)' opacity='0.05'/%3E%3C/svg%3E");
+  border: 1px solid rgba(212,168,67,0.3) !important;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.55), 0 4px 20px rgba(0,0,0,0.5);
+  position: relative;
+}
+.parchment-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(120,90,45,0.15);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(30,20,10,0.5) 0%, transparent 8%),
+    radial-gradient(circle at 92% 88%, rgba(30,20,10,0.4) 0%, transparent 6%),
+    radial-gradient(circle at 88% 15%, rgba(30,20,10,0.3) 0%, transparent 5%);
+}
+@media (max-width: 680px) {
+  .game-layout { grid-template-columns: 1fr !important; grid-template-rows: auto 1fr; }
+  .game-sidebar {
+    position: relative !important; height: auto !important;
+    padding: 10px 12px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(212,168,67,0.15) !important;
+    display: flex !important; flex-direction: row !important; flex-wrap: wrap !important; gap: 8px !important; align-items: center;
+  }
+  .game-sidebar > div { margin-bottom: 0 !important; }
+  .sidebar-char-block { display: flex !important; align-items: center !important; gap: 6px !important; border-bottom: none !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
+  .sidebar-char-block > div:first-child { font-size: 18px !important; margin-bottom: 0 !important; }
+  .sidebar-hp { min-width: 120px; flex: 1; }
+  .sidebar-stats-block { display: flex !important; flex-wrap: wrap !important; gap: 4px !important; flex: 2; min-width: 200px; }
+  .sidebar-stat-row { margin-bottom: 2px !important; }
+  .sidebar-stat-bar { display: none !important; }
+  .sidebar-inventory { display: none !important; }
+  .sidebar-romance { display: none !important; }
+  .sidebar-journal { min-width: 80px; }
+  .sidebar-scenes { display: none !important; }
+  .game-main { padding: 16px 14px 80px !important; max-width: 100% !important; }
+  .game-main p { font-size: 16px !important; line-height: 1.8 !important; }
+  .choices-grid button { font-size: 13px !important; padding: 12px 10px !important; }
+  .scene-image { height: 130px !important; }
+  /* Bouton carte flottant visible sur mobile (sidebar repliée) */
+  .floating-map-btn { display: flex !important; }
+}
+
+/* ===== OPTIMISATIONS FLUIDITÉ MOBILE ===== */
+@media (max-width: 768px) {
+  /* Textures parchemin allégées : on garde la couleur, on retire le bruit SVG coûteux */
+  .parchment-bg, .parchment-panel, .parchment-card {
+    background-image: none !important;
+  }
+  .parchment-bg {
+    background: radial-gradient(ellipse at 20% 15%, rgba(55,40,22,0.3) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 85%, rgba(45,32,18,0.25) 0%, transparent 55%),
+                #100b06 !important;
+  }
+  .parchment-card {
+    background: #1d1409 !important;
+  }
+  .parchment-panel {
+    background: #150f08 !important;
+  }
+  /* Particules de poussière : masquées sur mobile (animation continue coûteuse) */
+  .dust-particles { display: none !important; }
+  /* Glow et flicker désactivés (text-shadow animé = lourd) */
+  .glow-anim { animation: none !important; text-shadow: 0 0 20px rgba(212,168,67,0.4) !important; }
+  /* Réduit le coût des ombres portées */
+  * { -webkit-tap-highlight-color: transparent; }
+  /* Transitions plus courtes pour réactivité */
+  button { transition: none !important; }
+}
+
+/* Respecte les préférences système de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .dust-particles { display: none !important; }
+}

@@ -1,0 +1,32 @@
+{
+  "short_name": "Camelot RPG",
+  "name": "Camelot, c'est nul. — Le RPG",
+  "description": "Un RPG textuel parodique et humoristique inspiré de la légende arthurienne. Sauvez le Graal (qui fuit) à travers 3 chapitres pleins d'absurdité.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#D4A843",
+  "background_color": "#0d0a06",
+  "lang": "fr",
+  "categories": ["games", "entertainment"]
+}
